@@ -1597,10 +1597,10 @@ float pack(vec3 p){vec3 q=p-ch+U*.75+F*1.12;return bx(vec3(dot(q,F),dot(q,U),q.z
 vec3 ca(){return normalize(mix(vec3(.25,.97,0.),vec3(.62,-.78,0.),P0.w)+vec3(.04,0.,0.));}
 float can(vec3 p){return cp(p,wR-ca()*.25,wR+ca()*.75,.27,.27);}
 float map(vec3 p){return min(min(hood(p),jean(p)),min(min(shoe(p),skin(p)),min(pack(p),can(p))));}
-vec3 nrm(vec3 p){vec2 e=vec2(.006,0.);return normalize(vec3(map(p+e.xyy)-map(p-e.xyy),map(p+e.yxy)-map(p-e.yxy),map(p+e.yyx)-map(p-e.yyx)));}
-void main(){P0=texelFetch(prof,ivec2(0),0);P1=texelFetch(prof,ivec2(1,0),0);P2=texelFetch(prof,ivec2(2,0),0);P3=texelFetch(prof,ivec2(3,0),0);P4=texelFetch(prof,ivec2(4,0),0);float el=P0.x,u=P0.y,SE=sin(el),CE=cos(el),cy=cos(P1.x),sy=sin(P1.x);joints(P0.z,P0.w);vec2 s=(vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)-vec2(R.x*.5,A))/u;mat3 M=mat3(cy,0.,sy,0.,1.,0.,-sy,0.,cy);vec3 Vw=vec3(0.,SE,CE),ro=M*(vec3(s.x,-s.y*CE,s.y*SE)+Vw*16.),rd=-(M*Vw),V=-rd,Lt=M*normalize(vec3(-.42,.74,.52));
- float t=0.;bool hit=false;for(int i=0;i<84;i++){float d=map(ro+rd*t);if(d<.007){hit=true;break;}t+=d*.88;if(t>32.)break;}if(!hit){o=vec4(0.);return;}
- vec3 p=ro+rd*t,n=nrm(p),H=normalize(Lt+V);float df=max(0.,dot(n,Lt)),sp=pow(max(0.,dot(n,H)),30.),h=hood(p),j=jean(p),f=shoe(p),k=skin(p),b=pack(p),c1=can(p),m=min(min(min(h,j),min(f,k)),min(b,c1)),g=.08,sh=1.;{float q=.12;for(int i=0;i<12;i++){float d=map(p+n*.03+Lt*q);sh=min(sh,8.*d/q);q+=clamp(d,.12,.6);if(sh<.02||q>6.)break;}sh=clamp(sh,0.,1.);}
+vec3 nrm(vec3 p){const vec2 e=vec2(.006,-.006);return normalize(e.xyy*map(p+e.xyy)+e.yyx*map(p+e.yyx)+e.yxy*map(p+e.yxy)+e.xxx*map(p+e.xxx));}
+void main(){P0=texelFetch(prof,ivec2(0),0);P1=texelFetch(prof,ivec2(1,0),0);P2=texelFetch(prof,ivec2(2,0),0);P3=texelFetch(prof,ivec2(3,0),0);P4=texelFetch(prof,ivec2(4,0),0);float el=P0.x,u=P0.y,SE=sin(el),CE=cos(el),cy=cos(P1.x),sy=sin(P1.x);vec2 s=(vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)-vec2(R.x*.5,A))/u;mat3 M=mat3(cy,0.,sy,0.,1.,0.,-sy,0.,cy);vec3 Vw=vec3(0.,SE,CE),ro=M*(vec3(s.x,-s.y*CE,s.y*SE)+Vw*16.),rd=-(M*Vw),V=-rd,Lt=M*normalize(vec3(-.42,.74,.52));
+ vec3 bc=ro-vec3(.6,4.1,0.);float bb=dot(bc,rd),bh=bb*bb-dot(bc,bc)+43.;if(bh<0.){o=vec4(0.);return;}joints(P0.z,P0.w);bh=sqrt(bh);float t=max(0.,-bb-bh),far=-bb+bh;bool hit=false;for(int i=0;i<56;i++){float d=map(ro+rd*t);if(d<.007){hit=true;break;}t+=d*.88;if(t>far)break;}if(!hit){o=vec4(0.);return;}
+ vec3 p=ro+rd*t,n=nrm(p),H=normalize(Lt+V);float df=max(0.,dot(n,Lt)),sp=pow(max(0.,dot(n,H)),30.),h=hood(p),j=jean(p),f=shoe(p),k=skin(p),b=pack(p),c1=can(p),m=min(min(min(h,j),min(f,k)),min(b,c1)),g=.08,sh=1.;{float q=.12;for(int i=0;i<7;i++){float d=map(p+n*.03+Lt*q);sh=min(sh,8.*d/q);q+=clamp(d,.2,.9);if(sh<.02||q>5.)break;}sh=clamp(sh,0.,1.);}
  vec3 c;if(m==h){c=vec3(.80,.79,.75);float w=ns(p.xy*2.3+p.z*1.7);c*=.86+.22*w;if(length(p-wL)<.52||length(p-wR)<.52||abs(dot(p-hp,U)-.45)<.16)c*=.72;}
  else if(m==j){c=vec3(.17,.27,.46)*(.82+.36*ns(p.xy*vec2(5.,2.)+p.z*4.));if(min(length(p-kL),length(p-kR))<.55)c*=1.18;}
  else if(m==f){float y=min(p.y-aL.y+.40,p.y-aR.y+.40);vec3 q=length(p-aL)<length(p-aR)?lo(p-aL,fL):lo(p-aR,fR);c=q.y<-.24?vec3(.95):vec3(.82,.16,.12);if(q.x>.55&&q.y<-.05)c=vec3(.95);g=.25;}
@@ -1614,7 +1614,7 @@ function kidReady(px,all){px=Math.round(px);if(KID.px!==px){KID.px=px;KID.f={};K
   const big=paintGL('kid',Math.ceil(w*S),Math.ceil((up+dn)*S),KID_FS,[up*S],f),v=document.createElement('canvas');v.width=w;v.height=up+dn;const c=v.getContext('2d');c.imageSmoothingQuality='high';if(big)c.drawImage(big,0,0,w,up+dn);v.ox=w/2;v.oy=up;(KID.f[k]??=[])[i]=v;return KID.n>=need;}
 function kid(c,x,y,k,what,phase){const F=KID.f[what],v=F?.[Math.floor(mod(phase,1)*KIDS[what][2])%KIDS[what][2]]||F?.[0];if(!v)return;const q=k/KID.px;c.drawImage(shadeOf('4,6,12'),x-2.6*k,y-1.4*k,5.4*k,2.9*k);c.drawImage(v,x-v.ox*q,y-v.oy*q,v.width*q,v.height*q);}
 /* while he paints he is drawn afresh each frame, so that his hand is always exactly where the line has got to */
-const NOW={},NONE=new Float32Array(12);function kidPaints(c,x,y,k,phase,yaw,hx,hz,twist,mode=1,feet=null){const E=easel();if(!E)return;const S=k>17?1.15:1.5,w=Math.ceil(k*9.6),up=Math.ceil(k*8.8),dn=Math.ceil(k*4.4),W=Math.ceil(w*S),H=Math.ceil((up+dn)*S);if(!E.made.kid)paintGL('kid',8,8,KID_FS,[4],new Float32Array(32));const{gl,cv}=E,P=E.made.kid;if(!P)return;
+const NOW={},NONE=new Float32Array(12);function kidPaints(c,x,y,k,phase,yaw,hx,hz,twist,mode=1,feet=null){const E=easel();if(!E)return;const S=k>26?Math.min(1,40/k):k>17?1.15:1.5,w=Math.ceil(k*9.6),up=Math.ceil(k*8.2),dn=Math.ceil(k*4.4),W=Math.ceil(w*S),H=Math.ceil((up+dn)*S);if(!E.made.kid)paintGL('kid',8,8,KID_FS,[4],new Float32Array(32));const{gl,cv}=E,P=E.made.kid;if(!P)return;
   if(NOW.P!==P){NOW.P=P;NOW.U=Object.fromEntries(['R','A'].map(n=>[n,gl.getUniformLocation(P,n)]));NOW.t=gl.createTexture();NOW.f=new Float32Array(20);}
   if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}gl.viewport(0,0,W,H);gl.useProgram(P);gl.uniform2f(NOW.U.R,W,H);gl.uniform1f(NOW.U.A,up*S);NOW.f.set([KIDEL,k*S,phase*6.28319,mode,yaw,hx,hz,twist]);NOW.f.set(feet||NONE,8);gl.bindTexture(gl.TEXTURE_2D,NOW.t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA32F,5,1,0,gl.RGBA,gl.FLOAT,NOW.f);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);gl.drawArrays(gl.TRIANGLES,0,3);
   c.drawImage(shadeOf('4,6,12'),x-2.6*k,y-1.5*k,5.8*k,3.1*k);c.drawImage(cv,x-w/2,y-up,w,up+dn);}
@@ -2048,9 +2048,9 @@ function poolArt(o,s){const k=s*1.0,w=Math.ceil(230*k),h=Math.ceil(180*k),v=docu
 function pools(c,W,H,dpr,s,time,st,bar){if(!st.pools){const top=H*.19,low=Math.min(bar*dpr-46*s,H*.735),A=[];let gap=Math.min(W*.27,330*s),tries=0;while(A.length<3){const x=W*(.15+Math.random()*.70),y=top+Math.random()*(low-top);if(A.every(q=>Math.hypot(q.x-x,(q.y-y)*1.25)>gap))A.push({x,y,o:poolShape(),users:[],rings:[]});else if(++tries%40===0)gap*=.9;}st.pools=A;st.poolT=time;st.poolW=W+','+H;}
   if(st.poolW!==W+','+H){const[a,b]=st.poolW.split(',');for(const q of st.pools){q.x*=W/a;q.y*=H/b;q.art=null;}st.poolW=W+','+H;}
   st.pools.forEach((q,n)=>{q.s=s;q.art??=poolArt(q.o,s);const up=1;c.globalAlpha=up;c.drawImage(q.art,q.x-q.art.width/2,q.y-q.art.height/2);
-    // rings spread from wherever somebody is drinking, and a breath of wind moves the light about
-    c.save();c.translate(q.x,q.y);c.scale(s,s);c.clip(q.o.path);const gx=Math.sin(time*.31+n*2)*26,gy=Math.cos(time*.23+n)*12;c.globalAlpha=up*(.07+.04*Math.sin(time*.9+n*2.1));c.drawImage(softOf('255,255,255'),gx-30,gy-9,60,18);
-    q.rings=q.rings.filter(r=>time-r.t<2.1);for(const r of q.rings){const e=(time-r.t)/2.1,R=3+34*(1-(1-e)*(1-e));for(const[d,col,a]of[[0,'#f4faff',.55],[2.4,'#0c1420',.30]]){if(R-d<=0)continue;c.globalAlpha=a*(1-e)*(1-e)*Math.min(1,e*9);c.strokeStyle=col;c.lineWidth=1.5;c.beginPath();c.ellipse(r.x,r.y,R-d,(R-d)*.94,0,0,7);c.stroke();}}
+    // rings spread from wherever somebody is drinking,
+    q.rings=q.rings.filter(r=>time-r.t<2.1);if(!q.rings.length)return;c.save();c.translate(q.x,q.y);c.scale(s,s);c.clip(q.o.path);
+    for(const r of q.rings){const e=(time-r.t)/2.1,R=3+34*(1-(1-e)*(1-e));for(const[d,col,a]of[[0,'#f4faff',.55],[2.4,'#0c1420',.30]]){if(R-d<=0)continue;c.globalAlpha=a*(1-e)*(1-e)*Math.min(1,e*9);c.strokeStyle=col;c.lineWidth=1.5;c.beginPath();c.ellipse(r.x,r.y,R-d,(R-d)*.94,0,0,7);c.stroke();}}
     c.restore();});c.globalAlpha=1;}
 // how far it is from the middle of a puddle to its edge, going towards x,y
 const poolEdge=(q,x,y)=>{const a=Math.atan2(y-q.y,x-q.x);let best=9,r=30;for(const[u,v]of q.o.P){const e=Math.abs(wrapA(Math.atan2(v,u)-a));if(e<best){best=e;r=Math.hypot(u,v);}}return r*q.s;};
@@ -2063,7 +2063,7 @@ function roam(p,i,st,time,dt,W,H,sc,bar,at,who,ty,out){
   let vt=1,want=r.th,gt=0,lk=0,wm=0,near=1e9;const toward=(x,y)=>{const dx=(x-p.x)/sc,dy=(y-p.y-17*sc)/sc/SE;return[Math.hypot(dx,dy),Math.atan2(-dy,dx)];};
   if(out){want=0;vt=1.75;wm=2.3;if(r.bed){r.bed.by=null;r.bed=null;}}
   else if(r.at==='in'){want=0;if(p.x>W*(.07+hash(i+5)*.10))r.at='seek';}
-  const sandy=FIELD.kind==='sand',road=FIELD.kind==='city'||sandy,leave=()=>{if(r.pool){r.pool.users=r.pool.users.filter(u=>u.i!==i);r.pool=null;}};if(road){if(!['out','walk','sip','post'].includes(r.at))r.at='out';}else if(['out','walk','sip','post'].includes(r.at)){leave();r.at='seek';}
+  const sandy=FIELD.kind==='sand'||FIELD.kind==='desert',road=FIELD.kind==='city'||sandy,leave=()=>{if(r.pool){r.pool.users=r.pool.users.filter(u=>u.i!==i);r.pool=null;}};if(road){if(!['out','walk','sip','post'].includes(r.at))r.at='out';}else if(['out','walk','sip','post'].includes(r.at)){leave();r.at='seek';}
   if(out)leave();
   if(road&&!out){if(r.bed){r.bed.by=null;r.bed=null;}
     // a puddle it hasn't just been to, with room beside it: one horse from either side
@@ -2258,7 +2258,7 @@ function lobby(c,W,H,time,looks,taken,st,barTop){
   if(!st.warm){if(!st.half)return;st.warm=true;}
   /* the five set off as the music starts. A player who is already in doesn't wait for it */
   if(!st.go){if(veiled&&!st.dusty)return;/* if the browser is holding the sound back, don't leave the name off the page for ever */if(st.cue&&!st.cue()&&!taken.length&&time-st.from<(st.mute?.()?2.5:7))return;st.go=true;st.run=0;}
-  const RIG=HORSE.rig,street=FIELD.kind==='city'&&!RIG.off(),still=FIELD.kind==='sand'&&!RIG.off(),living=(FIELD.kind==='grass'||street||still)&&!RIG.off();if(living&&st.run>.3)for(const i of taken.length?taken:[0])RIG.want(looks[i],i);
+  const RIG=HORSE.rig,street=FIELD.kind==='city'&&!RIG.off(),still=(FIELD.kind==='sand'||FIELD.kind==='desert')&&!RIG.off(),living=(FIELD.kind==='grass'||street||still)&&!RIG.off();if(living&&st.run>.3)for(const i of taken.length?taken:[0])RIG.want(looks[i],i);
   if(!living&&FIELD.kind==='grass'&&taken.length<2&&!st.exit&&st.run>.6){const i=taken[0]??0;HORSE.can(looks[i],i,2)&&FIELD.kind==='grass'&&HORSE.can(looks[i],i,3);}
   HORSE.quiet=performance.now();{const q=dt*60,n=Math.round(q);st.beat=(st.beat||0)+(n>=1&&Math.abs(q-n)<.25?n:q);}const stride=st.beat/24*6.28319;
   const field=[],horse=(x,y,sc,i,v,p)=>field.push([x,y,sc,i,v,null,p]);
