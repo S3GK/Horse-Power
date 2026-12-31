@@ -9,17 +9,18 @@ You need a computer with Ruby (it comes with macOS) and phones on the same Wi-Fi
 1. Download `degen_downs.rb` and `horse_power_voice.dat` (the race announcer) into the same folder.
 2. In Terminal, run `ruby ~/Downloads/degen_downs.rb`
 3. Open http://localhost:8000/host on the big screen.
-4. Players scan the code to join.
+4. Click **Join with QR or PIN**. Players scan the code to join.
 
 Up to 8 players. The first to join can move the game on from their phone.
 
-## Play with someone who isn't in the room
+## Play on the web
 
-1. On the big screen, click **Scan to join**. A six-figure PIN shows under the code.
-2. Your friend opens **https://s3gk.github.io/horse-power/** and types the PIN.
-3. On a computer they can show the big screen. Its code then lets their phone join too. On a phone they go straight to picking a horse and betting.
+Open **https://s3gk.github.io/horse-power/**. Nothing to install, but everyone needs the internet.
 
-Keep the game open on the host computer. Both ends need the internet for this. The two browsers connect directly to each other, introduced by the free public [PeerJS](https://peerjs.com) server, so some locked-down networks and VPNs may block it.
+1. One person clicks **Start a game**, then **Join with QR or PIN** to show the code and the six-figure PIN.
+2. Everyone else scans the code, or opens the same page and types the PIN. On a computer they can show the big screen too; on a phone they pick a horse and bet.
+
+A game started with `degen_downs.rb` has a PIN too, so friends elsewhere can join it the same way. Keep the screen that started the game open: it runs the game for everyone. Browsers connect directly to each other, introduced by the free public [PeerJS](https://peerjs.com) server, so some locked-down networks and VPNs may block it. The web version has no songs.
 
 ## Music
 
