@@ -6,7 +6,7 @@ A horse-race betting party game. One big screen hosts, everyone else joins from 
 
 You need a computer with Ruby (it comes with macOS) and phones on the same Wi-Fi. There is nothing to install and it works without the internet.
 
-1. Download `degen_downs.rb` and `horse_power_voice.dat` (the race announcer) into the same folder.
+1. Download `degen_downs.rb`, `horse_power_voice.dat` (the race announcer) and `horse_power_intro_landing.mp3` (the music) into the same folder.
 2. In Terminal, run `ruby ~/Downloads/degen_downs.rb`
 3. Open http://localhost:8000/host on the big screen.
 4. Click **Join with QR or PIN**. Players scan the code to join.
@@ -20,11 +20,11 @@ Open **https://s3gk.github.io/HorsePower/**. Nothing to install, but everyone ne
 1. One person clicks **Start a game**, then **Join with QR or PIN** to show the code and the six-figure PIN.
 2. Everyone else scans the code, or opens the same page and types the PIN. On a computer they can show the big screen too; on a phone they pick a horse and bet.
 
-A game started with `degen_downs.rb` has a PIN too, so friends elsewhere can join it the same way. Keep the screen that started the game open: it runs the game for everyone. Browsers connect directly to each other, introduced by the free public [PeerJS](https://peerjs.com) server, so some locked-down networks and VPNs may block it. The web version has no songs.
+A game started with `degen_downs.rb` has a PIN too, so friends elsewhere can join it the same way. Keep the screen that started the game open: it runs the game for everyone. Browsers connect directly to each other, introduced by the free public [PeerJS](https://peerjs.com) server, so some locked-down networks and VPNs may block it. It plays Lux et Bellum; **Use your own music** on that page swaps in a song of yours, kept in your browser only.
 
 ## Music
 
-No songs are included. Put your own MP3s in the same folder as the game:
+The opening screens play *Lux et Bellum* by Sean (`horse_power_intro_landing.mp3`). Keep it in the same folder as the game. To use your own MP3s instead, replace that file, or delete it and add any of these:
 
 | File name | Plays on |
 | --- | --- |

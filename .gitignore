@@ -2,3 +2,4 @@
 *.mp4
 horse_power_voice/
 .DS_Store
+!horse_power_intro_landing.mp3
