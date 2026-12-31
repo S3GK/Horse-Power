@@ -15,7 +15,7 @@ Up to 8 players. The first to join can move the game on from their phone.
 
 ## Play on the web
 
-Open **https://s3gk.github.io/Horse-Power/**. Nothing to install, but everyone needs the internet.
+Open **https://s3gk.github.io/HorsePower/**. Nothing to install, but everyone needs the internet.
 
 1. One person clicks **Start a game**, then **Join with QR or PIN** to show the code and the six-figure PIN.
 2. Everyone else scans the code, or opens the same page and types the PIN. On a computer they can show the big screen too; on a phone they pick a horse and bet.
