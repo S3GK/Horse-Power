@@ -3308,10 +3308,10 @@ function makeRace(looks,names,mud,course){
 }
 /* playing from somewhere else. The big screen takes a six-figure PIN; whoever types it on the web page is joined straight to this
    screen, and gets the game itself, its songs and its voice from here. FAR is set on their side, AFAR runs on this one */
-const FAR=window.FAR||null,WEB=!!window.WEBHOST,PINS=WEB?sessionStorage:localStorage,WATCH=FAR?.screen==='big',WEBPAGE='s3gk.github.io/horse-power';
+const FAR=window.FAR||null,WEB=!!window.WEBHOST,PINS=WEB?sessionStorage:localStorage,WATCH=FAR?.screen==='big',WEBPAGE='s3gk.github.io/Horse-Power',ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']},{urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'}],sdpSemantics:'unified-plan'};
 const AFAR={peer:null,ready:false,failed:false,pin:'',to:new Map(),screens:new Set(),hear:null,paint:null,KEY:'hp-pin',
   start(fresh){if(FAR||this.peer||!window.Peer)return;let k=null;try{k=JSON.parse(PINS.getItem(this.KEY)||'null');}catch{}if(fresh||!k?.pin||Date.now()-k.t>12*36e5)k={pin:String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000),tok:uid()+uid(),t:Date.now()};
-    this.k=k;this.pin=k.pin;this.save();this.failed=false;const P=this.peer=new Peer('horse-power-'+k.pin,{token:k.tok,debug:0,...window.BROKER}),again=(ms,f)=>{clearTimeout(this.timer);this.timer=setTimeout(()=>{if(this.peer===P){this.peer=null;P.destroy();this.start(f);}},ms);};
+    this.k=k;this.pin=k.pin;this.save();this.failed=false;const P=this.peer=new Peer('horse-power-'+k.pin,{token:k.tok,debug:0,config:ICE,...window.BROKER}),again=(ms,f)=>{clearTimeout(this.timer);this.timer=setTimeout(()=>{if(this.peer===P){this.peer=null;P.destroy();this.start(f);}},ms);};
     P.on('open',()=>{this.ready=true;this.failed=false;this.tries=0;this.paint?.();});
     P.on('connection',c=>this.greet(c));
     P.on('error',e=>{if(e.type==='unavailable-id'){this.ready=false;this.tries=(this.tries||0)+1;again(1500,this.tries>3);}else if(!P.open&&e.type!=='peer-unavailable'&&e.type!=='webrtc'){this.ready=false;this.failed=true;this.paint?.();again(15000);}});
@@ -3329,8 +3329,8 @@ const AFAR={peer:null,ready:false,failed:false,pin:'',to:new Map(),screens:new S
       else if(m.k==='watch'){this.screens.add(c);this.save(true);this.look?.(true);}
       // they can only do what a phone in the room can do
       else if(m.k==='msg'&&typeof m.from==='string'&&/^[a-z0-9][\w-]{3,60}$/i.test(m.from)&&m.from!=='host'&&typeof m.m==='string'&&m.m.length<4000){let msg;try{msg=JSON.parse(m.m);}catch{return;}if(!msg||msg.type==='hosting')return;this.to.set(m.from,c);this.save(true);this.hear?.({from:m.from,msg});}});},
-  async fetch({path,body}){try{path=String(path);const say=path==='/say';if(!(path==='/'||path==='/songs'||/^\/songs\/\d+$/.test(path)||say&&typeof body==='string'&&body.length<400))return{status:404};
-    const r=await fetch(path,say?{method:'POST',body}:{});if(WEB&&path==='/')return{status:302};if(r.status!==200)return{status:r.status};if(path==='/')return{status:200,zip:true,body:await new Response(r.body.pipeThrough(new CompressionStream('gzip'))).arrayBuffer()};return{status:200,body:await r.arrayBuffer()};}catch{return{status:503};}},
+  async fetch({path,body,v}){try{path=String(path);const say=path==='/say';if(!(path==='/'||path==='/songs'||/^\/songs\/\d+$/.test(path)||say&&typeof body==='string'&&body.length<400))return{status:404};
+    if(WEB&&path==='/'&&v>1)return{status:302};const r=await fetch(WEB&&path==='/'?'game.html':path,say?{method:'POST',body}:{});if(r.status!==200)return{status:r.status};if(path==='/')return{status:200,zip:true,body:await new Response(r.body.pipeThrough(new CompressionStream('gzip'))).arrayBuffer()};return{status:200,body:await r.arrayBuffer()};}catch{return{status:503};}},
   cast(m){for(const c of this.screens)if(c.open)c.send(m);}};
 /* messaging over your own Wi-Fi */
 /* only one big screen runs the game. The newest one takes over; any other steps aside and hands its messages on */
