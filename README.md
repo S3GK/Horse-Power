@@ -13,6 +13,14 @@ You need a computer with Ruby (it comes with macOS) and phones on the same Wi-Fi
 
 Up to 8 players. The first to join can move the game on from their phone.
 
+## Play with someone who isn't in the room
+
+1. On the big screen, click **Scan to join**. A six-figure PIN shows under the code.
+2. Your friend opens **https://s3gk.github.io/horse-power/** and types the PIN.
+3. On a computer they can show the big screen. Its code then lets their phone join too. On a phone they go straight to picking a horse and betting.
+
+Keep the game open on the host computer. Both ends need the internet for this. The two browsers connect directly to each other, introduced by the free public [PeerJS](https://peerjs.com) server, so some locked-down networks and VPNs may block it.
+
 ## Music
 
 No songs are included. Put your own MP3s in the same folder as the game:
@@ -34,3 +42,7 @@ On the opening screen, click the red diamond on the third flag from the left. Le
 ## Announcer
 
 The announcer is an AI-generated voice, made with [OmniVoice](https://huggingface.co/k2-fsa/OmniVoice). Its model is licensed CC BY-NC, so `horse_power_voice.dat` is for non-commercial use only. The game runs without it, silently.
+
+## Credits
+
+Long-distance play uses [PeerJS](https://github.com/peers/peerjs), MIT licence.
